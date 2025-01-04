@@ -9,13 +9,13 @@ import { SwiperSlide } from "swiper/react";
 const HomePage = () => {
   return (
     <div className="flex flex-col items-center h-screen bg-gray-200">
-      <div className="max-w-96 w-full bg-white shadow-xl sm:my-5 h-full">
-        <div className="bg-blue-500 p-3">
-          <div>Welcome to</div>
-          <div className="text-3xl">swiftBus</div>
-          <div>The future of bus booking</div>
-          <div className="flex justify-center">
-            <Image src={"/images/bus.png"} width={150} height={150} alt="Bus" />
+      <div className="max-w-96 w-full bg-white shadow-xl sm:my-3 h-full">
+        <div className="bg-blue-600 text-center text-white p-3">
+          <div className="text-sm sm:text-base">Welcome to</div>
+          <div className="text-2xl sm:text-3xl mt-1">Swift Bus</div>
+          <div className="text-sm sm:text-base">Book your ride from home.</div>
+          <div className="flex justify-center mt-2">
+            <Image src={"/images/bus.png"} width={200} height={200} alt="Bus" />
           </div>
         </div>
         <div className="p-3">
@@ -52,7 +52,7 @@ const HomePage = () => {
             <Button />
             <div className="mt-3 text-sm">
               Have a question?{" "}
-              <Link href={"#"} className="text-blue-500 hover:underline">
+              <Link href={"#"} className="text-blue-600 hover:underline">
                 Chat with us
               </Link>
             </div>

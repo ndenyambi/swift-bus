@@ -8,7 +8,7 @@ const Testimonial = ({ feedback, image, name, travelWith }: ITestimonial) => {
       <div className="flex justify-between items-center">
         <div>
           <div className="font-semibold capitalize">{name}</div>
-          <div className="text-sm italic">- Travelled with {travelWith}</div>
+          <div className="text-sm italic">Travelled with {travelWith}</div>
         </div>
         <Image
           src={image}
