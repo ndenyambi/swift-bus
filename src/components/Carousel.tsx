@@ -1,5 +1,5 @@
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
+import { Swiper } from "swiper/react";
 import "swiper/swiper-bundle.css"; // Ensure you import Swiper styles
 
 const Carousel = ({ children }: { children: React.ReactNode }) => (

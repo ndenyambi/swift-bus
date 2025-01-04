@@ -8,8 +8,8 @@ import { SwiperSlide } from "swiper/react";
 
 const HomePage = () => {
   return (
-    <div className="flex flex-col items-center h-screen bg-gray-200">
-      <div className="max-w-96 w-full bg-white shadow-xl sm:my-3 h-full">
+    <div className="flex flex-col items-center h-screen justify-center bg-gray-200">
+      <div className="max-w-96 w-full bg-white shadow-xl sm:my-3">
         <div className="bg-blue-600 text-center text-white p-3">
           <div className="text-sm sm:text-base">Welcome to</div>
           <div className="text-2xl sm:text-3xl mt-1">Swift Bus</div>
