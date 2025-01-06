@@ -8,9 +8,12 @@ export interface ITestimonial {
 }
 
 export interface IButton {
+  state?: "outline" | "primary";
   text: string;
   href?: string;
   onClick?: () => void;
+  type?: "button" | "submit" | "reset";
+  className?: string;
 }
 
 export interface ISelectInput {

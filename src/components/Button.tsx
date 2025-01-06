@@ -2,7 +2,14 @@ import { IButton } from "@/utils/interface";
 import { useRouter } from "next/router";
 import React from "react";
 
-const Button = ({ text, href, onClick }: IButton) => {
+const Button = ({
+  text,
+  href,
+  onClick,
+  type = "button",
+  state = "primary",
+  className,
+}: IButton) => {
   const router = useRouter();
 
   const handleClick = () => {
@@ -12,8 +19,13 @@ const Button = ({ text, href, onClick }: IButton) => {
 
   return (
     <button
-      className="bg-blue-600 text-white py-2 px-6 rounded-full"
+      className={`${
+        state === "primary"
+          ? "bg-blue-600 text-white hover:opacity-90"
+          : "bg-transparent text-neutral-900 border hover:text-white hover:bg-neutral-900 border-neutral-900"
+      } py-2 px-6 rounded-full ${className}`}
       onClick={handleClick}
+      type={type}
     >
       {text}
     </button>
