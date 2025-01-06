@@ -19,7 +19,7 @@ const TravelRoute = () => {
   const handeSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     console.log(data);
-    router.push("/travel-info");
+    router.push("/travel-details");
   };
 
   return (

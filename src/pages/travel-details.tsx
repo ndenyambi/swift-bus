@@ -1,10 +1,12 @@
 import { Button, SelectInput, TextInput } from "@/components";
 import { agencies, travelTime } from "@/utils/data";
 import { TicketType } from "@/utils/interface";
+import { useRouter } from "next/router";
 import React, { ChangeEvent, FormEvent, useState } from "react";
 import { FaMinus, FaPlus } from "react-icons/fa6";
 
 const TravelInformation = () => {
+  const router = useRouter();
   const agencyData = agencies.map((l) => ({ id: l, name: l }));
   const time = travelTime.map((t) => ({ id: t, name: t }));
 
@@ -23,6 +25,7 @@ const TravelInformation = () => {
   const handeSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     console.log(data);
+    router.push("/personal-details");
   };
 
   const changeTicket = (type: TicketType) => {
@@ -76,6 +79,14 @@ const TravelInformation = () => {
                   </button>
                 </div>
               </div>
+              <TextInput
+                type="date"
+                id="date"
+                label="Departure Date"
+                value={data.date}
+                onChange={handleChange}
+                placeholder="Select Date"
+              />
               <SelectInput
                 onChange={handleChange}
                 label="Travel Time"
@@ -86,7 +97,12 @@ const TravelInformation = () => {
               />
             </div>
             <div className="flex justify-center gap-5 mt-10 mb-2 items-center">
-              <Button text="Back" state="outline" className="w-28" href="/" />
+              <Button
+                text="Back"
+                state="outline"
+                className="w-28"
+                href="/travel-route"
+              />
               <Button text="Next" className="w-28" type="submit" />
             </div>
           </form>
