@@ -17,9 +17,13 @@ const TextInput = ({
   const handleDateChange = (date: Date | null) => {
     if (date) {
       const event = {
-        target: { id, value: date },
-      };
-      onChange!(event as any);
+        target: {
+          id,
+          value: date,
+        },
+      } as unknown as React.ChangeEvent<HTMLInputElement>; // Cast the custom event to match React.ChangeEvent
+
+      onChange?.(event); // Safely call onChange if it's provided
     }
   };
 
@@ -31,7 +35,7 @@ const TextInput = ({
       {type === "date" ? (
         <div className="relative">
           <DatePicker
-            selected={value}
+            selected={value as Date | null}
             placeholderText={placeholder}
             onChange={handleDateChange}
             className="w-full focus:outline-none border rounded-md p-3 appearance-none"
@@ -48,7 +52,7 @@ const TextInput = ({
           id={id}
           onChange={onChange}
           type={type}
-          value={value}
+          value={value as string | number}
           placeholder={placeholder}
           className={`w-full focus:outline-none border rounded-md p-3 appearance-none ${className}`}
         />

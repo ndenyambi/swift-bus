@@ -18,7 +18,7 @@ export interface IButton {
 
 interface Input {
   placeholder?: string;
-  value: any;
+  value: number | string | Date | null;
   label: string;
   id: string;
   onChange?: ChangeEventHandler<HTMLSelectElement | HTMLInputElement>;

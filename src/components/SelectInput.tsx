@@ -19,7 +19,7 @@ const SelectInput = ({
         <select
           id={id}
           onChange={onChange}
-          value={value}
+          value={value as string | number}
           className="w-full focus:outline-none border rounded-md p-3 appearance-none"
         >
           <option value={typeof value === "number" ? 0 : ""}>
