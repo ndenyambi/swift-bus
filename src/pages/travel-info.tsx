@@ -1,6 +1,8 @@
-import { Button, SelectInput } from "@/components";
+import { Button, SelectInput, TextInput } from "@/components";
 import { agencies, travelTime } from "@/utils/data";
+import { TicketType } from "@/utils/interface";
 import React, { ChangeEvent, FormEvent, useState } from "react";
+import { FaMinus, FaPlus } from "react-icons/fa6";
 
 const TravelInformation = () => {
   const agencyData = agencies.map((l) => ({ id: l, name: l }));
@@ -23,6 +25,16 @@ const TravelInformation = () => {
     console.log(data);
   };
 
+  const changeTicket = (type: TicketType) => {
+    setData((prevData) => ({
+      ...prevData,
+      tickets:
+        type === "increment"
+          ? prevData.tickets + 1
+          : Math.max(1, prevData.tickets - 1),
+    }));
+  };
+
   return (
     <div className="flex flex-col items-center h-screen justify-center bg-gray-200">
       <div className="max-w-96 w-full bg-white shadow-xl sm:my-3">
@@ -41,6 +53,29 @@ const TravelInformation = () => {
                 placeholder="Select your preferred Agency"
                 value={data.agency}
               />
+              <div className="flex justify-between gap-5 items-end">
+                <TextInput
+                  id="tickets"
+                  value={data.tickets}
+                  label="Number of Tickets"
+                  onChange={handleChange}
+                  type="number"
+                />
+                <div className="flex border-2 border-blue-600 rounded-md items-center">
+                  <button
+                    className="px-5 py-3 hover:bg-blue-600 hover:text-white border-r-2 border-r-blue-600"
+                    onClick={() => changeTicket("decrement")}
+                  >
+                    <FaMinus />
+                  </button>
+                  <button
+                    className="px-5 py-3 hover:bg-blue-600 hover:text-white"
+                    onClick={() => changeTicket("increment")}
+                  >
+                    <FaPlus />
+                  </button>
+                </div>
+              </div>
               <SelectInput
                 onChange={handleChange}
                 label="Travel Time"

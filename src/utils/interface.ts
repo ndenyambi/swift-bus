@@ -1,4 +1,4 @@
-import { ChangeEventHandler } from "react";
+import { ChangeEventHandler, HTMLInputTypeAttribute } from "react";
 
 export interface ITestimonial {
   name: string;
@@ -16,16 +16,25 @@ export interface IButton {
   className?: string;
 }
 
-export interface ISelectInput {
-  placeholder: string;
+interface Input {
+  placeholder?: string;
   value: number | string;
   label: string;
-  data: Data[];
   id: string;
-  onChange: ChangeEventHandler<HTMLSelectElement>;
+  onChange: ChangeEventHandler<HTMLSelectElement | HTMLInputElement>;
+}
+
+export interface ISelectInput extends Input {
+  data: Data[];
+}
+
+export interface ITextInput extends Input {
+  type: HTMLInputTypeAttribute;
 }
 
 type Data = {
   id: number | string;
   name: string;
 };
+
+export type TicketType = "increment" | "decrement";
