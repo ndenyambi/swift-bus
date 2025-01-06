@@ -22,7 +22,7 @@ const TravelRoute = () => {
           <div className="text-2xl sm:text-3xl mt-1">Travel Route</div>
         </div>
         <div className="p-3">
-          <form>
+          <form className="space-y-4">
             <SelectInput
               onChange={handleChange}
               label="Where are you traveling from?"
