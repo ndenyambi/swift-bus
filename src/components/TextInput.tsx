@@ -11,6 +11,7 @@ const TextInput = ({
   placeholder,
   value,
   type,
+  className,
 }: ITextInput) => {
   // Wrapper function for DatePicker's onChange
   const handleDateChange = (date: Date | null) => {
@@ -18,7 +19,7 @@ const TextInput = ({
       const event = {
         target: { id, value: date },
       };
-      onChange(event as any);
+      onChange!(event as any);
     }
   };
 
@@ -49,7 +50,7 @@ const TextInput = ({
           type={type}
           value={value}
           placeholder={placeholder}
-          className="w-full focus:outline-none border rounded-md p-3 appearance-none"
+          className={`w-full focus:outline-none border rounded-md p-3 appearance-none ${className}`}
         />
       )}
     </div>

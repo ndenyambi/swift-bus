@@ -1,25 +1,35 @@
 import { Button, SelectInput, TextInput } from "@/components";
 import { agencies, travelTime } from "@/utils/data";
-import { TicketType } from "@/utils/interface";
+import { TicketType, TravelDetailsData } from "@/utils/interface";
 import { useRouter } from "next/router";
 import React, { ChangeEvent, FormEvent, useState } from "react";
 import { FaMinus, FaPlus } from "react-icons/fa6";
 
-const TravelInformation = () => {
+const TravelDetails = () => {
   const router = useRouter();
-  const agencyData = agencies.map((l) => ({ id: l, name: l }));
+  const agencyData = agencies.map(({ name: l }) => ({ id: l, name: l }));
   const time = travelTime.map((t) => ({ id: t, name: t }));
 
-  const [data, setData] = useState({
+  const [data, setData] = useState<TravelDetailsData>({
     agency: "",
     tickets: 1,
     date: null,
     time: "",
+    price: null,
   });
 
   const handleChange = (e: ChangeEvent<HTMLSelectElement>) => {
     const { id, value } = e.target;
     setData({ ...data, [id]: value });
+
+    // Update price based on agency
+    if (id === "agency") {
+      const agency = agencies.find((a) => a.name === value);
+      if (agency) {
+        const { price } = agency;
+        setData({ ...data, price });
+      }
+    }
   };
 
   const handeSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -41,21 +51,30 @@ const TravelInformation = () => {
   return (
     <div className="flex flex-col items-center h-screen justify-center bg-gray-200">
       <div className="max-w-96 w-full bg-white shadow-xl sm:my-3">
-        <div className="bg-blue-600 text-center text-white px-3 py-8">
+        <div className="bg-blue-600 text-center text-white px-3 py-4">
           <div className="text-lg">Step 2 of 6</div>
           <div className="text-3xl mt-1 font-semibold">Travel Details</div>
         </div>
         <div className="p-3">
           <form onSubmit={handeSubmit}>
-            <div className="space-y-4">
+            <div className="space-y-2">
               <SelectInput
-                onChange={handleChange}
                 label="Bus Agency"
                 id="agency"
                 data={agencyData}
                 placeholder="Select your preferred Agency"
                 value={data.agency}
+                onChange={handleChange}
               />
+              {data.price && (
+                <TextInput
+                  id="price"
+                  value={`${data.price.toLocaleString()} XAF`}
+                  label="Ticket Price"
+                  type="text"
+                  className="text-center font-semibold"
+                />
+              )}
               <div className="flex justify-between gap-5 items-end">
                 <TextInput
                   id="tickets"
@@ -96,7 +115,7 @@ const TravelInformation = () => {
                 value={data.time}
               />
             </div>
-            <div className="flex justify-center gap-5 mt-10 mb-2 items-center">
+            <div className="flex justify-center gap-5 mt-6 mb-2 items-center">
               <Button
                 text="Back"
                 state="outline"
@@ -112,4 +131,4 @@ const TravelInformation = () => {
   );
 };
 
-export default TravelInformation;
+export default TravelDetails;

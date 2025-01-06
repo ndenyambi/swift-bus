@@ -11,12 +11,12 @@ export const cities = [
 ];
 
 export const agencies = [
-  "Musango",
-  "Diamond",
-  "General",
-  "Vatican",
-  "Nso Boyz",
-  "Mondial",
+  { name: "Musango", price: 3000 },
+  { name: "Diamond", price: 4000 },
+  { name: "General", price: 3500 },
+  { name: "Vatican", price: 4500 },
+  { name: "Nso Boyz", price: 3200 },
+  { name: "Mondial", price: 3700 },
 ];
 
 export const travelTime = [

@@ -21,7 +21,8 @@ interface Input {
   value: any;
   label: string;
   id: string;
-  onChange: ChangeEventHandler<HTMLSelectElement | HTMLInputElement>;
+  onChange?: ChangeEventHandler<HTMLSelectElement | HTMLInputElement>;
+  className?: string;
 }
 
 export interface ISelectInput extends Input {
@@ -38,3 +39,11 @@ type Data = {
 };
 
 export type TicketType = "increment" | "decrement";
+
+export interface TravelDetailsData {
+  agency: string;
+  tickets: number;
+  date: null | Date;
+  time: string;
+  price: null | number;
+}
