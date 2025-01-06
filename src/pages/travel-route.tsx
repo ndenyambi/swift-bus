@@ -1,0 +1,49 @@
+import { SelectInput } from "@/components";
+import { cities } from "@/utils/data";
+import React, { ChangeEvent, useState } from "react";
+
+const TravelRoute = () => {
+  const locations = cities.map((l) => ({ id: l, name: l }));
+  const [data, setData] = useState({
+    from: "",
+    to: "",
+  });
+
+  const handleChange = (e: ChangeEvent<HTMLSelectElement>) => {
+    const { id, value } = e.target;
+    setData({ ...data, [id]: value });
+  };
+
+  return (
+    <div className="flex flex-col items-center h-screen justify-center bg-gray-200">
+      <div className="max-w-96 w-full bg-white shadow-xl sm:my-3">
+        <div className="bg-blue-600 text-center text-white p-3">
+          <div className="text-sm sm:text-base">Step 1 of 6</div>
+          <div className="text-2xl sm:text-3xl mt-1">Travel Route</div>
+        </div>
+        <div className="p-3">
+          <form>
+            <SelectInput
+              onChange={handleChange}
+              label="Where are you traveling from?"
+              id="from"
+              data={locations}
+              placeholder="Departure Location"
+              value={data.from}
+            />
+            <SelectInput
+              onChange={handleChange}
+              label="Where will you like to go?"
+              id="to"
+              data={locations}
+              placeholder="Travel Destination"
+              value={data.to}
+            />
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default TravelRoute;

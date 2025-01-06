@@ -4,7 +4,7 @@ import React from "react";
 
 const Testimonial = ({ feedback, image, name, travelWith }: ITestimonial) => {
   return (
-    <div className="bg-gray-50 p-3 rounded-md">
+    <div className="bg-gray-100 p-3 rounded-md">
       <div className="flex justify-between items-center">
         <div>
           <div className="font-semibold capitalize">{name}</div>

@@ -49,7 +49,7 @@ const HomePage = () => {
             </div>
           </div>
           <div className="text-center mt-5">
-            <Button />
+            <Button text="Book your ticket" href="/travel-route" />
             <div className="mt-3 text-sm">
               Have a question?{" "}
               <Link href={"#"} className="text-blue-600 hover:underline">
