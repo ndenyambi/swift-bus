@@ -1,10 +1,18 @@
 import { Button, TextInput } from "@/components";
+import { RootState, updateTicketDetails } from "@/store";
 import { PersonalDetailsData } from "@/utils/interface";
 import { useRouter } from "next/router";
-import React, { ChangeEvent, FormEvent, useState } from "react";
+import React, { ChangeEvent, FormEvent, useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
 const PersonalDetails = () => {
   const router = useRouter();
+  const dispatch = useDispatch();
+
+  // Get ticket details from store
+  const { name, email, phone, idCardNumber } = useSelector(
+    (state: RootState) => state.ticket
+  );
 
   const [data, setData] = useState<PersonalDetailsData>({
     name: "",
@@ -12,6 +20,11 @@ const PersonalDetails = () => {
     phone: "",
     idCardNumber: "",
   });
+
+  // Set initial data to what is in the store
+  useEffect(() => {
+    setData({ name, email, phone, idCardNumber });
+  }, [name, email, phone, idCardNumber]);
 
   const handleChange = (e: ChangeEvent<HTMLSelectElement>) => {
     const { id, value } = e.target;
@@ -21,6 +34,7 @@ const PersonalDetails = () => {
   const handeSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     console.log(data);
+    dispatch(updateTicketDetails({ ...data }));
     router.push("/seats");
   };
 
@@ -41,6 +55,7 @@ const PersonalDetails = () => {
                 placeholder="John Doe"
                 value={data.name}
                 onChange={handleChange}
+                required
               />
               <TextInput
                 type="email"
@@ -49,6 +64,7 @@ const PersonalDetails = () => {
                 placeholder="johndoe@example.com"
                 value={data.email}
                 onChange={handleChange}
+                required
               />
               <TextInput
                 type="tel"
@@ -57,6 +73,7 @@ const PersonalDetails = () => {
                 placeholder="675876098"
                 value={data.phone}
                 onChange={handleChange}
+                required
               />
               <TextInput
                 type="text"
@@ -65,6 +82,7 @@ const PersonalDetails = () => {
                 placeholder="108274383"
                 value={data.idCardNumber}
                 onChange={handleChange}
+                required
               />
             </div>
             <div className="flex justify-center gap-5 mt-6 mb-2 items-center">
