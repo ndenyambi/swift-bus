@@ -12,6 +12,7 @@ const TextInput = ({
   value,
   type,
   className,
+  required,
 }: ITextInput) => {
   // Wrapper function for DatePicker's onChange
   const handleDateChange = (date: Date | null) => {
@@ -41,6 +42,7 @@ const TextInput = ({
             className="w-full focus:outline-none border rounded-md p-3 appearance-none"
             wrapperClassName="w-full"
             dateFormat="MMM dd, yyyy"
+            required={required}
           />
           <FaChevronDown
             className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-800"
@@ -55,6 +57,7 @@ const TextInput = ({
           value={value as string | number}
           placeholder={placeholder}
           className={`w-full focus:outline-none border rounded-md p-3 appearance-none ${className}`}
+          required={required}
         />
       )}
     </div>

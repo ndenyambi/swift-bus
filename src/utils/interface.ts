@@ -21,6 +21,7 @@ interface Input {
   value: number | string | Date | null;
   label: string;
   id: string;
+  required?: boolean;
   onChange?: ChangeEventHandler<HTMLSelectElement | HTMLInputElement>;
   className?: string;
 }

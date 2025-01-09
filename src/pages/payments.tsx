@@ -1,11 +1,8 @@
 import { Button, SelectInput, TextInput } from "@/components";
 import { PaymentData, Service } from "@/utils/interface";
-import { useRouter } from "next/router";
 import React, { ChangeEvent, FormEvent, useState } from "react";
 
 const PersonalDetails = () => {
-  const router = useRouter();
-
   const [data, setData] = useState<PaymentData>({ phone: "" });
 
   const handleChange = (e: ChangeEvent<HTMLSelectElement>) => {

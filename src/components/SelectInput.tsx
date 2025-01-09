@@ -9,6 +9,7 @@ const SelectInput = ({
   onChange,
   value,
   placeholder,
+  required,
 }: ISelectInput) => {
   return (
     <div className="text-sm">
@@ -21,6 +22,7 @@ const SelectInput = ({
           onChange={onChange}
           value={value as string | number}
           className="w-full focus:outline-none border rounded-md p-3 appearance-none"
+          required={required}
         >
           <option value={typeof value === "number" ? 0 : ""}>
             {placeholder}

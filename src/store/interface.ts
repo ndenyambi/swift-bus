@@ -1,0 +1,15 @@
+export interface TicketDetails {
+  agency: string;
+  from: string;
+  to: string;
+  travelDate: Date | null;
+  travelTime: string;
+  name: string;
+  phone: string;
+  email: string;
+  bookingFee: number;
+  ticketPrice: number;
+  numberOfTickets: number;
+  seatNumbers: number[];
+  idCardNumber: string;
+}

@@ -39,6 +39,7 @@ const TravelRoute = () => {
                 data={locations}
                 placeholder="Departure Location"
                 value={data.from}
+                required
               />
               <SelectInput
                 onChange={handleChange}
@@ -47,6 +48,7 @@ const TravelRoute = () => {
                 data={locations}
                 placeholder="Travel Destination"
                 value={data.to}
+                required
               />
             </div>
             <div className="flex justify-center gap-5 mt-10 mb-2 items-center">
