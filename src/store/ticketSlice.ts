@@ -10,7 +10,7 @@ const initialState: TicketDetails = {
   name: "",
   phone: "",
   email: "",
-  bookingFee: 0,
+  bookingFee: 500,
   ticketPrice: null,
   numberOfTickets: 1,
   idCardNumber: "",

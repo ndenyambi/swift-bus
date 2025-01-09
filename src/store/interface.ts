@@ -2,7 +2,7 @@ export interface TicketDetails {
   agency: string;
   from: string;
   to: string;
-  travelDate: Date | null;
+  travelDate: Date | null | string;
   travelTime: string;
   name: string;
   phone: string;

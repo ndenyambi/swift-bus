@@ -1,25 +1,26 @@
 import { Button } from "@/components";
+import { RootState } from "@/store";
 import React from "react";
+import { useSelector } from "react-redux";
 
-const TicketSummary = ({ ticketDetails }: any) => {
-  // Mock data (Replace this with props or context for actual data)
+const TicketSummary = () => {
   const {
-    agency = "ABC Travel",
-    from = "Douala",
-    to = "Yaoundé",
-    travelDate = "Feb 06, 2025",
-    travelTime = "Morning",
-    name = "John Doe",
-    phone = "675123456",
-    email = "johndoe@example.com",
-    bookingFee = 500,
-    ticketPrice = 10000,
-    number_of_tickets = 2,
-    seatNumbers = [4, 5],
-    idCardNumber = "1234567890",
-  } = ticketDetails || {};
+    agency,
+    from,
+    to,
+    travelDate,
+    travelTime,
+    name,
+    phone,
+    email,
+    bookingFee,
+    ticketPrice,
+    numberOfTickets,
+    idCardNumber,
+    seatNumbers,
+  } = useSelector((state: RootState) => state.ticket);
 
-  const totalPrice = number_of_tickets * ticketPrice + bookingFee;
+  const totalPrice = numberOfTickets * (ticketPrice as number) + bookingFee;
 
   return (
     <div className="flex flex-col items-center h-screen justify-center bg-gray-200">
@@ -43,7 +44,12 @@ const TicketSummary = ({ ticketDetails }: any) => {
             <div className="flex justify-between">
               <span className="font-semibold">Travel Date:</span>
               <span>
-                {travelTime} of {travelDate}
+                {travelTime} of{" "}
+                {new Intl.DateTimeFormat("en-US", {
+                  year: "numeric",
+                  month: "short",
+                  day: "2-digit",
+                }).format(new Date(travelDate as string))}
               </span>
             </div>
             <div className="flex justify-between">
@@ -64,15 +70,15 @@ const TicketSummary = ({ ticketDetails }: any) => {
             </div>
             <div className="flex justify-between">
               <span className="font-semibold">Booking Fee:</span>
-              <span>{bookingFee} FCFA</span>
+              <span>{bookingFee?.toLocaleString()} XAF</span>
             </div>
             <div className="flex justify-between">
               <span className="font-semibold">Ticket Price (per seat):</span>
-              <span>{ticketPrice} FCFA</span>
+              <span>{(ticketPrice as number)?.toLocaleString()} XAF</span>
             </div>
             <div className="flex justify-between">
               <span className="font-semibold">Number of Tickets:</span>
-              <span>{number_of_tickets}</span>
+              <span>{numberOfTickets}</span>
             </div>
             <div className="flex justify-between">
               <span className="font-semibold">Seat Numbers:</span>
@@ -80,7 +86,9 @@ const TicketSummary = ({ ticketDetails }: any) => {
             </div>
             <div className="flex justify-between">
               <span className="font-semibold">Total Price:</span>
-              <span className="font-bold">{totalPrice} FCFA</span>
+              <span className="font-bold">
+                {totalPrice?.toLocaleString()} XAF
+              </span>
             </div>
           </div>
         </div>
