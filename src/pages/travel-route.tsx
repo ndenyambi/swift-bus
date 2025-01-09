@@ -1,15 +1,26 @@
 import { Button, SelectInput } from "@/components";
+import { RootState, updateTicketDetails } from "@/store";
 import { cities } from "@/utils/data";
 import { useRouter } from "next/router";
-import React, { ChangeEvent, FormEvent, useState } from "react";
+import React, { ChangeEvent, FormEvent, useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
 const TravelRoute = () => {
   const router = useRouter();
+  const dispatch = useDispatch();
   const locations = cities.map((l) => ({ id: l, name: l }));
+
+  // Get ticket details from store
+  const { from, to } = useSelector((state: RootState) => state.ticket);
   const [data, setData] = useState({
     from: "",
     to: "",
   });
+
+  // Set initial data to what is in the store
+  useEffect(() => {
+    setData({ from, to });
+  }, [from, to]);
 
   const handleChange = (e: ChangeEvent<HTMLSelectElement>) => {
     const { id, value } = e.target;
@@ -19,6 +30,7 @@ const TravelRoute = () => {
   const handeSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     console.log(data);
+    dispatch(updateTicketDetails({ ...data }));
     router.push("/travel-details");
   };
 

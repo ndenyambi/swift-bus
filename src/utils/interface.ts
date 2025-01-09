@@ -24,6 +24,7 @@ interface Input {
   required?: boolean;
   onChange?: ChangeEventHandler<HTMLSelectElement | HTMLInputElement>;
   className?: string;
+  disabled?: boolean;
 }
 
 export interface ISelectInput extends Input {
@@ -32,6 +33,7 @@ export interface ISelectInput extends Input {
 
 export interface ITextInput extends Input {
   type: HTMLInputTypeAttribute;
+  min?: string | number;
 }
 
 type Data = {
@@ -43,10 +45,10 @@ export type TicketType = "increment" | "decrement";
 
 export interface TravelDetailsData {
   agency: string;
-  tickets: number;
-  date: null | Date;
-  time: string;
-  price: null | number;
+  numberOfTickets: number;
+  travelDate: null | Date;
+  travelTime: string;
+  ticketPrice: null | number;
 }
 
 export interface PersonalDetailsData {

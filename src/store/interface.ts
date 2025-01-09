@@ -8,7 +8,7 @@ export interface TicketDetails {
   phone: string;
   email: string;
   bookingFee: number;
-  ticketPrice: number;
+  ticketPrice: number | null;
   numberOfTickets: number;
   seatNumbers: number[];
   idCardNumber: string;

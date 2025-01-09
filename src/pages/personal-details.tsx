@@ -72,7 +72,7 @@ const PersonalDetails = () => {
                 text="Back"
                 state="outline"
                 className="w-28"
-                href="/travel-route"
+                href="/travel-details"
               />
               <Button text="Next" className="w-28" type="submit" />
             </div>

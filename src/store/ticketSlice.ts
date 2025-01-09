@@ -11,8 +11,8 @@ const initialState: TicketDetails = {
   phone: "",
   email: "",
   bookingFee: 0,
-  ticketPrice: 0,
-  numberOfTickets: 0,
+  ticketPrice: null,
+  numberOfTickets: 1,
   idCardNumber: "",
   seatNumbers: [],
 };
