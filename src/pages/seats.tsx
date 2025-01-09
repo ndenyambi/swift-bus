@@ -1,10 +1,24 @@
 import { Button } from "@/components";
-import React, { useState } from "react";
+import { RootState, updateTicketDetails } from "@/store";
+import { useRouter } from "next/router";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
 const Seats = () => {
+  const router = useRouter();
+  const dispatch = useDispatch();
+
   const totalSeats: number = 20;
   const bookedSeats: number[] = [3, 7, 15, 18, 10]; // Example booked seat numbers
   const [selectedSeats, setSelectedSeats] = useState<number[]>([]);
+
+  // Get ticket details from store
+  const { seatNumbers } = useSelector((state: RootState) => state.ticket);
+
+  // Update seat numbers from what is in the store
+  useEffect(() => {
+    setSelectedSeats(seatNumbers);
+  }, [seatNumbers]);
 
   const handleSeatClick = (seatNumber: number) => {
     if (!selectedSeats.includes(seatNumber)) {
@@ -12,6 +26,16 @@ const Seats = () => {
     } else {
       setSelectedSeats((prev) => prev.filter((seat) => seat !== seatNumber));
     }
+  };
+
+  const saveSeats = () => {
+    // Validate data
+    if (selectedSeats.length < 1) {
+      return alert("Select at least one seat");
+    }
+
+    dispatch(updateTicketDetails({ seatNumbers: selectedSeats }));
+    router.push("/ticket-summary");
   };
 
   const renderSeats = () => {
@@ -79,7 +103,7 @@ const Seats = () => {
             className="w-28"
             href="/personal-details"
           />
-          <Button text="Next" className="w-28" href="/ticket-summary" />
+          <Button text="Next" className="w-28" onClick={saveSeats} />
         </div>
       </div>
     </div>
