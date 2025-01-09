@@ -54,3 +54,10 @@ export interface PersonalDetailsData {
   phone: string;
   idCardNumber: string;
 }
+
+export type Service = "MTN" | "ORANGE";
+
+export interface PaymentData {
+  phone: string;
+  service?: Service;
+}

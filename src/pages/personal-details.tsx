@@ -54,7 +54,7 @@ const PersonalDetails = () => {
                 type="tel"
                 label="Phone Number"
                 id="phone"
-                placeholder="+237 675 876 098"
+                placeholder="675876098"
                 value={data.phone}
                 onChange={handleChange}
               />
