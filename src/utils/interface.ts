@@ -47,3 +47,10 @@ export interface TravelDetailsData {
   time: string;
   price: null | number;
 }
+
+export interface PersonalDetailsData {
+  name: string;
+  email: string;
+  phone: string;
+  idCardNumber: string;
+}
