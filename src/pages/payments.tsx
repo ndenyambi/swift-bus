@@ -1,5 +1,5 @@
 import { Button, SelectInput, TextInput } from "@/components";
-import { PaymentData } from "@/utils/interface";
+import { PaymentData, Service } from "@/utils/interface";
 import { useRouter } from "next/router";
 import React, { ChangeEvent, FormEvent, useState } from "react";
 
@@ -33,7 +33,7 @@ const PersonalDetails = () => {
                 id="service"
                 data={["MTN", "ORANGE"].map((i) => ({ id: i, name: i }))}
                 placeholder="Select..."
-                value={data.service}
+                value={data.service as Service}
                 onChange={handleChange}
               />
               <TextInput
