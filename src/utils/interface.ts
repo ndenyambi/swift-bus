@@ -46,7 +46,7 @@ export type TicketType = "increment" | "decrement";
 export interface TravelDetailsData {
   agency: string;
   numberOfTickets: number;
-  travelDate: null | Date;
+  travelDate: null | Date | string;
   travelTime: string;
   ticketPrice: null | number;
 }
@@ -59,8 +59,3 @@ export interface PersonalDetailsData {
 }
 
 export type Service = "MTN" | "ORANGE";
-
-export interface PaymentData {
-  phone: string;
-  service?: Service;
-}
