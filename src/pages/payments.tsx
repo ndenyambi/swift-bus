@@ -4,9 +4,11 @@ import { Service } from "@/utils/interface";
 import React, { FormEvent, useState } from "react";
 import { useSelector } from "react-redux";
 import axios from "axios";
-import Swal from "sweetalert2";
+import sweetAlert from "@/utils/alert";
+import { useRouter } from "next/router";
 
 const PersonalDetails = () => {
+  const router = useRouter();
   const [service, setService] = useState<Service | undefined>(undefined);
   const { bookingFee, ticketPrice, numberOfTickets, phone } = useSelector(
     (state: RootState) => state.ticket
@@ -22,32 +24,43 @@ const PersonalDetails = () => {
 
     // Send payment request
     try {
-      const res = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_URL}/payment`,
-        {
-          phone: `237${phone}`,
-          amount: "50",
-          service,
-        }
-      );
-
+      let res = await triggerPayment();
       console.log(res.data);
+      const { ticket_reference: ticket_id, status } = res.data;
+      if (ticket_id) {
+        while (status === "PENDING") {
+          res = await triggerPayment(ticket_id);
+          console.log(res.data);
+          if (res.data.status === "SUCCESSFUL") {
+            await sweetAlert(
+              "success",
+              "Payment successful! Your ticket has been sent to your email."
+            );
+
+            setTimeout(() => {
+              router.push("/");
+            }, 3000);
+            break;
+          } else if (res.data.status === "FAILED") {
+            await sweetAlert("error", "Payment failed");
+            break;
+          }
+        }
+      }
     } catch (err) {
       console.log(err);
     } finally {
-      setTimeout(() => {
-        setLoading(false);
-        Swal.fire({
-          toast: true,
-          position: "top-end", // Can be 'top', 'top-end', 'bottom', etc.
-          icon: "success", // Can be 'success', 'error', 'warning', 'info', or 'question'
-          title: "Payment successful",
-          showConfirmButton: false,
-          timer: 3000, // Auto-close after 3 seconds
-          timerProgressBar: true, // Show progress bar
-        });
-      }, 3000);
+      setLoading(false);
     }
+  };
+
+  const triggerPayment = async (ticket_id?: string) => {
+    return await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/payment`, {
+      phone: `237${phone}`,
+      amount: "50",
+      service,
+      ...(ticket_id && { ticket_id }),
+    });
   };
 
   return (
